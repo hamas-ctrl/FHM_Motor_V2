@@ -18,7 +18,7 @@ export function login(email, password, role) {
   const mail = String(email).trim().toLowerCase()
   const u = db.users.find((x) => x.email === mail && x.password === password)
   if (!u) return { ok: false, message: 'Email atau password salah.' }
-  if (u.role !== role) {
+  if (role && u.role !== role) {
     return { ok: false, message: `Akun ini terdaftar sebagai ${ROLE_LABEL[u.role]}. Pilih tab ${ROLE_LABEL[u.role]} untuk masuk.` }
   }
   session.email = u.email
